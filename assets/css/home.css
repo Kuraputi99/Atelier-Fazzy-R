@@ -36,11 +36,18 @@
 
 
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 949b4affcbfe1b677a6ec985b74bdfd97bed3345
 /*===== ニュースセクション =====*/
 
 
 
+<<<<<<< HEAD
 /*-全体-*/
+=======
+>>>>>>> 949b4affcbfe1b677a6ec985b74bdfd97bed3345
 .news-list {
     list-style: none;
     margin: 0;
@@ -71,18 +78,30 @@
 
 
 
+<<<<<<< HEAD
 /*====== YouTubeセクション =====*/
 
 
 
 /*-動画を埋め込む枠-*/
+=======
+/*===== Youtubeセクション =====*/
+
+
+/*-動画を埋め込むための枠組み-*/
+>>>>>>> 949b4affcbfe1b677a6ec985b74bdfd97bed3345
 .youtube-embed {
     max-width: 720px;
     aspect-ratio: 16 / 9;
     border: 2px solid var(--border-stronger);
     background: var(--surface);
 }
+<<<<<<< HEAD
 /*-動画本体-*/
+=======
+
+/*-動画サイズを枠組みに合わせる-*/
+>>>>>>> 949b4affcbfe1b677a6ec985b74bdfd97bed3345
 .youtube-embed iframe {
     display: block;
     width: 100%;
@@ -92,7 +111,11 @@
 
 
 
+<<<<<<< HEAD
 /*===== スマホ解像度 =====*/
+=======
+/*===== スマホ比率（幅600px以下） =====*/
+>>>>>>> 949b4affcbfe1b677a6ec985b74bdfd97bed3345
 
 
 

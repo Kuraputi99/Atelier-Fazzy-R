@@ -37,11 +37,13 @@ layout: default
     {% endif %}
 </section>
 
-<!-- YouTubeセクション（再生リストの最新動画を自動指定） -->
-{% assign upload_id = site.youtube_channel_id | replace_first: "UC", "UU" %}
+<!-- YouTubeの最新動画 -->
+{% if site.youtube_channel_id != "" %}
+{% assign uploads_id = site.youtube_channel_id | replace_first: "UC", "UU" %}
 <section class="home-section">
     <h2>{{ lang.home.youtube_title }}</h2>
     <div class="youtube-embed">
-        <iframe src="https://www.youtube.com/embed/videoseries?list={{ upload_id }}" title="YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/videoseries?list={{ uploads_id }}" title="YouTube" loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
 </section>
