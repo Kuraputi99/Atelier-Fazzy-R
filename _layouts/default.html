@@ -3,15 +3,19 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        {% assign t = site.data[page.lang] %}
+
+        <!-- タイトルの表記を状況によって切り替える -->
+        {% assign lang = site.data[page.lang] %}
         {% if page.collection == "works" %}
             {% assign w = site.data.works | where: "id", page.slug | first %}
             <title>{{ w.title[page.lang] }} | {{ site.title }}</title>
         {% elsif page.page_key %}
-            <title>{{ t.title[page.page_key] }} | {{ site.title }}</title>
+            <title>{{ lang.title[page.page_key] }} | {{ site.title }}</title>
         {% else %}
             <title>{{ page.title }} | {{ site.title }}</title>
         {% endif %}
+
+        <!-- CSSをリンク -->
         <link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}">
         <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
         <link rel="stylesheet" href="{{ '/assets/css/footer.css' | relative_url }}">
@@ -19,6 +23,7 @@
         <link rel="stylesheet" href="{{ '/assets/css/works.css' | relative_url }}">
     </head>
     <body>
+        <!-- ヘッダ→各サイトのコンテンツ→フッタの構成で表示 -->
         {% include header.html %}
         <main>
             {{ content }}

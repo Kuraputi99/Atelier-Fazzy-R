@@ -8,17 +8,14 @@
 :root {
     --bg: #f1efe8;
     --surface: #ffffff;
-    --surface-2: #e9e7de;
     --border: #b4b2a9;
     --border-strong: #5f5e5a;
     --border-stronger: #2c2c2a;
     --text: #2c2c2a;
     --text-secondary: #5f5e5a;
-    --text-muted: #888780;
     --accent-light: #1D9E75;
     --accent-text: #04342c;
 
-    --content-width: 960px;
     --font-body: system-ui, sans-serif;
 }
 

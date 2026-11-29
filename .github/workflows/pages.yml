@@ -1,4 +1,3 @@
-# GitHub公式の Jekyll 用ワークフローをもとにしたもの
 name: Deploy Jekyll site to Pages
 
 on:

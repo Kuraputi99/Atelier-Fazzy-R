@@ -4,10 +4,10 @@
 #
 ーーーーーーーーーー*/
 
-/*-フッタ全体のデザイン-*/
+/*-全体-*/
 .site-footer {
     padding: 24px 20px;
     text-align: center;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     border-top: 2px solid var(--border);
 }

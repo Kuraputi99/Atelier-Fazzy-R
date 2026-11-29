@@ -14,11 +14,11 @@
 #
 # ーーーーーーーーーー
 
-- id: mc-bedrock-ycs
+- id: mcbe-ycs
   tags: [ mc-bedrock, addon, flashiness, inflation ]
   thumbnail: /assets/images/works/ycs.png
   date: 2026-11-23
-  version: "4.0b1"
+  version: "v4.0.0-b1"
   download: "WIP"
   title:
     ja: "Yellow Calmness Shining"
@@ -30,11 +30,11 @@
     ja: "統合版マインクラフト"
     en: "Minecraft Bedrock Edition"
 
-- id: mc-bedrock-scarlet-barrage
+- id: mcbe-scarlet-barrage
   tags: [ mc-bedrock, addon, flashiness ]
   thumbnail: /assets/images/no_picture.png
   date: 2026-11-25
-  version: "2.1.0a"
+  version: "v2.1.0-a"
   download: "WIP"
   title:
     ja: "Scarlet Barrage"
@@ -50,7 +50,7 @@
   tags: [ tool ]
   thumbnail: /assets/images/no_picture.png
   date: 2026-11-25
-  version: "1.0.0a"
+  version: "v1.0.0-a"
   download: "WIP"
   title:
     ja: "AFLib DX12"

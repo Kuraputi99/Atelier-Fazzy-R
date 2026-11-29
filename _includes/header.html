@@ -2,30 +2,31 @@
 #
 # ヘッダ部分（共通）
 #
+# lang        : 選択されている言語によって文章を変える
+# base        : 選択されている言語によってリンク先を変える
+# lang_swtich : 言語切り替えボタンの状態
+#
 {% endcomment %}
 
-{% assign t = site.data[page.lang] %}
+{% assign lang = site.data[page.lang] %}
 
 {% if page.lang == "en" %}
-{% assign base = "/en" %}
-{% assign other_url = page.url | remove_first: "/en" %}
+    {% assign base = "/en" %}
+    {% assign lang_swtich = page.url | remove_first: "/en" %}
 {% else %}
-{% assign base = "" %}
-{% assign other_url = "/en" | append: page.url %}
+    {% assign base = "" %}
+    {% assign lang_swtich = "/en" | append: page.url %}
 {% endif %}
 
+<!-- ヘッダ本体 -->
 <header class="site-header">
-    <div class="site-header-inner">
-        <a class="site-logo" href="{{ base | append: '/' | relative_url }}">{{ site.title }}</a>
-
-        <nav class="site-nav">
+    <div class="header-inner">
+        <a class="header-logo" href="{{ base | append: '/' | relative_url }}">{{ site.title }}</a>
+        <nav class="header-nav">
             {% for item in site.data.navigation %}
-            <a href="{{ base | append: item.link | relative_url }}" {% if page.page_key == item.key %}aria-current="page"{% endif %}>
-                {{ t.nav[item.key] }}
-            </a>
+                <a href="{{ base | append: item.link | relative_url }}" {% if page.page_key == item.key %}aria-current="page"{% endif %}>{{ lang.nav[item.key] }}</a>
             {% endfor %}
         </nav>
-
-        <a class="lang-switch" href="{{ other_url | relative_url }}">{{ t.switch_label }}</a>
+        <a class="lang-switch" href="{{ lang_swtich | relative_url }}">{{ lang.switch_label }}</a>
     </div>
 </header>

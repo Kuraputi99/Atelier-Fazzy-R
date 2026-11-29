@@ -1,37 +1,46 @@
-/* ========== ウェルカムメッセージ ========== */
+/*===== ヒーローセクション（大見出し） =====*/
+
+
+/*-全体-*/
 .home-hero {
     padding: 32px 0;
     border-bottom: 2px solid var(--border);
 }
-
+/*-ヒーローの見出し-*/
 .home-hero h1 {
-    margin: 0 0 8px;
-    font-size: 2rem;
+    font-size: 48px;
 }
-
+/*-サブテキスト-*/
 .home-hero p {
-    margin: 0;
     color: var(--text-secondary);
 }
 
-/* ========== 各セクション ========== */
+
+
+/*===== 各セクション =====*/
+
+
+
+/*-全体-*/
 .home-section {
     margin-top: 32px;
 }
-
+/*-セクションの見出し-*/
 .home-section h2 {
     margin: 0 0 12px;
     padding-left: 10px;
-    font-size: 1.2rem;
-    border-left: 4px solid var(--accent-light);
+    font-size: 24px;
+    border-left: 8px solid var(--accent-light);
+    border-radius: 4px 0 0 0;
 }
 
-.home-empty {
-    margin: 0;
-    color: var(--text-muted);
-}
 
-/* ========== ニュース ========== */
+
+/*===== ニュースセクション =====*/
+
+
+
+/*-全体-*/
 .news-list {
     list-style: none;
     margin: 0;
@@ -39,33 +48,41 @@
     background: var(--surface);
     border: 2px solid var(--border-stronger);
 }
-
+/*-各ニュースの配置-*/
 .news-list li {
     display: flex;
     gap: 16px;
     padding: 10px 14px;
 }
-
+/*-ニュースの区切り線-*/
 .news-list li+li {
     border-top: 1px solid var(--border);
-    /* 2件目以降の上に区切り線 */
 }
-
+/*-日付は縮めない-*/
 .news-list time {
     flex-shrink: 0;
-    /* 日付は縮めない */
-    color: var(--text-muted);
+    color: var(--text-secondary);
+}
+/*-ニュースが空っぽだった時-*/
+.news-empty {
+    margin: 0;
+    color: var(--text-secondary);
 }
 
-/* ========== YouTube ========== */
+
+
+/*====== YouTubeセクション =====*/
+
+
+
+/*-動画を埋め込む枠-*/
 .youtube-embed {
     max-width: 720px;
     aspect-ratio: 16 / 9;
-    /* 幅に合わせて高さを自動で決める */
     border: 2px solid var(--border-stronger);
-    background: var(--surface-2);
+    background: var(--surface);
 }
-
+/*-動画本体-*/
 .youtube-embed iframe {
     display: block;
     width: 100%;
@@ -73,15 +90,18 @@
     border: 0;
 }
 
-/* ========== スマホ（幅600px以下） ========== */
+
+
+/*===== スマホ解像度 =====*/
+
+
+
 @media (max-width: 600px) {
     .home-hero h1 {
         font-size: 1.6rem;
     }
-
     .news-list li {
         flex-direction: column;
-        /* 日付と本文を縦に並べる */
         gap: 2px;
     }
 }
