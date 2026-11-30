@@ -1,0 +1,33 @@
+{% comment %}
+#
+# 作品カード
+#
+# lang : 選択されている言語によって文章を変える
+# base : 選択されている言語によってリンク先を変える
+#
+{% endcomment %}
+
+{% assign lang = site.data[page.lang] %}
+
+{% if page.lang == "en" %}
+    {% assign base = "/en" %}
+{% else %}
+    {% assign base = "" %}
+{% endif %}
+
+<li class="work-card" data-tags="{{ include.card.tags | join: ' ' }}">
+    <a href="{{ base | append: '/works/' | append: include.card.id | append: '.html' | relative_url }}">
+        {% if include.card.thumbnail %}
+            <img src="{{ include.card.thumbnail | relative_url }}" alt="">
+        {% else %}
+            <img src="{{ 'assets/images/no_thumbnail.png' | relative_url }}" alt="">
+        {% endif %}
+        <h2>{{ include.card.title[page.lang] }}</h2>
+        <ul class="work-tags">
+        {% for tag in include.card.tags %}
+            <li>{{ lang.tags[tag] }}</li>
+        {% endfor %}
+        </ul>
+        <p>{{ include.card.summary[page.lang] }}</p>
+    </a>
+</li>

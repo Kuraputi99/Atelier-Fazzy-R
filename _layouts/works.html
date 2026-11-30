@@ -4,33 +4,29 @@ layout: default
 
 {% comment %}
 #
-# 
+# WORKSページ
+#
+# lang      : 選択されている言語によって文章を変える
+# base      : 選択されている言語によってリンク先を変える
+# work_list : 作品カード
 #
 {% endcomment %}
 
-{% assign t = site.data[page.lang] %}
-{% if page.lang == "en" %}{% assign base = "/en" %}{% else %}{% assign base = "" %}{% endif %}
+{% assign lang = site.data[page.lang] %}
+
+{% if page.lang == "en" %}
+    {% assign base = "/en" %}
+{% else %}
+    {% assign base = "" %}
+{% endif %}
+
 {% assign work_list = site.data.works | sort: "date" | reverse %}
 
 <section class="works">
-    <h1>{{ t.title.works }}</h1>
-
+    <h1>{{ lang.title.works }}</h1>
     <ul class="works-list">
-        {% for w in work_list %}
-        <li class="work-card" data-tags="{{ w.tags | join: ' ' }}">
-            <a href="{{ base | append: '/works/' | append: w.id | append: '.html' | relative_url }}">
-                {% if w.thumbnail %}
-                <img src="{{ w.thumbnail | relative_url }}" alt="">
-                {% endif %}
-                <h2>{{ w.title[page.lang] }}</h2>
-                <ul class="work-tags">
-                    {% for tag in w.tags %}
-                    <li>{{ t.tags[tag] | default: tag }}</li>
-                    {% endfor %}
-                </ul>
-                <p>{{ w.summary[page.lang] }}</p>
-            </a>
-        </li>
+        {% for card in work_list %}
+            {% include work-card.html card=card %}
         {% endfor %}
     </ul>
 </section>

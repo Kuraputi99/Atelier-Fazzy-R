@@ -4,6 +4,15 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+        <!-- 保存したテーマ（なければOSの設定）を、表示の前に反映する -->
+        <script>
+            var savedTheme = localStorage.getItem("theme");
+            var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        </script>
+
         <!-- タイトルの表記を状況によって切り替える -->
         {% assign lang = site.data[page.lang] %}
         {% if page.collection == "works" %}
@@ -11,8 +20,6 @@
             <title>{{ w.title[page.lang] }} | {{ site.title }}</title>
         {% elsif page.page_key %}
             <title>{{ lang.title[page.page_key] }} | {{ site.title }}</title>
-        {% else %}
-            <title>{{ page.title }} | {{ site.title }}</title>
         {% endif %}
 
         <!-- CSSをリンク -->
@@ -29,5 +36,6 @@
             {{ content }}
         </main>
         {% include footer.html %}
+        <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
     </body>
 </html>

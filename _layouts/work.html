@@ -24,7 +24,7 @@ layout: default
         <dd>
             <ul class="work-tags">
                 {% for tag in w.tags %}
-                <li>{{ t.tags[tag] | default: tag }}</li>
+                <li>{{ lang.tags[tag] }}</li>
                 {% endfor %}
             </ul>
         </dd>

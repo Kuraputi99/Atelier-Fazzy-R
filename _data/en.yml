@@ -4,6 +4,9 @@
 # 
 # ーーーーーーーーーー
 
+# ダークモード切り替えボタン
+theme_label: "ライト／ダークを切り替え"
+
 # 言語切り替えボタン
 switch_label: "日本語"
 
@@ -41,7 +44,8 @@ work:
   
 # ホーム画面の情報
 home:
-  welcome: "Enjoy Freely, Spread the Joy"
+  works_title: "Works"
+  works_more: "See all works →"
   news_title: "News"
   news_empty: "No news yet..."
   youtube_title: "Latest videos"

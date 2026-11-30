@@ -2,6 +2,7 @@
 :root {
     --bg: #f1efe8;
     --surface: #ffffff;
+    --surface-2: #e9e7de;
     --border: #b4b2a9;
     --border-strong: #5f5e5a;
     --border-stronger: #2c2c2a;
@@ -10,12 +11,41 @@
     --accent-light: #1D9E75;
     --accent-text: #04342c;
 
+    --bar-bg: rgba(255, 255, 255, 0.85);
+    --bar-border: rgba(0, 0, 0, 0.1);
+    --panel-bg: rgba(255, 255, 255, 0.85);
+
+    --content-width: 960px;
     --font-body: system-ui, sans-serif;
 }
+/*-ダークモード-*/
+[data-theme="dark"] {
+    --bg: #1c1c1a;
+    --surface: #2a2a28;
+    --surface-2: #353532;
+    --border: #4a4945;
+    --border-strong: #8a8984;
+    --border-stronger: #d6d4cc;
+    --text: #ece9e0;
+    --text-secondary: #a8a59c;
+    --accent-light: #3cc495;
+    --accent-text: #04342c;
 
+    --bar-bg: rgba(28, 28, 26, 0.85);
+    --bar-border: rgba(255, 255, 255, 0.12);
+    --panel-bg: rgba(28, 28, 26, 0.85);
+
+    color-scheme: dark;
+}
+/*-全般-*/
 * {
     box-sizing: border-box;
 }
+/*-main全般-*/
+main {
+    padding: 0;
+}
+/*-body全般-*/
 body {
     margin: 0;
     background: var(--bg);
@@ -23,14 +53,8 @@ body {
     font-family: var(--font-body);
     line-height: 1.6;
 }
-
+/*-aタグ全般-*/
 a {
     color: inherit;
     text-decoration: none;
-}
-
-main {
-    max-width: var(--content-width);
-    margin: 0 auto;
-    padding: 24px 20px;
 }

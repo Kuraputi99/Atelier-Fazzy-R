@@ -1,88 +1,81 @@
-/*===== ヒーローセクション（大見出し） =====*/
+/*===== 各セクション共通 =====*/
 
 
-/*-全体-*/
+
+.site-header {
+    backdrop-filter: blur(6px);   /* 後ろをぼかす */
+}
+/*-1画面分の高さ・背景画像は画面いっぱいに-*/
+.home-section,
 .home-hero {
-    padding: 32px 0;
-    border-bottom: 2px solid var(--border);
+    min-height: 100vh;
+    background-color: var(--border);   /* 画像が読み込めないときの色 */
+    background-size: cover;            /* 画像を、すき間なく端まで広げる */
+    background-position: center;
 }
-/*-ヒーローの見出し-*/
-.home-hero h1 {
-    font-size: 48px;
-}
-/*-サブテキスト-*/
-.home-hero p {
-    color: var(--text-secondary);
-}
-
-
-
-/*===== 各セクション =====*/
-
-
-
-/*-全体-*/
+/*-見出しと中身を、画面の縦の真ん中に寄せる-*/
 .home-section {
-    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 24px;
+}
+/*-中身の箱（画像の上でも読めるように、半透明の白を敷く）-*/
+.home-inner {
+    width: 100%;
+    max-width: 960px;
+    padding: 32px;
+    background: var(--panel-bg);
+    border: 2px solid var(--border-stronger);
 }
 /*-セクションの見出し-*/
 .home-section h2 {
-    margin: 0 0 12px;
+    margin: 0 0 20px;
     padding-left: 10px;
-    font-size: 24px;
+    font-size: 28px;
     border-left: 8px solid var(--accent-light);
-    border-radius: 4px 0 0 0;
 }
 
 
 
-/*===== ニュースセクション =====*/
+/*===== 各セクションの背景画像 =====*/
 
 
 
-/*-全体-*/
-.news-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    background: var(--surface);
+.home-hero    { background-image: url("../images/home/hero.png"); }
+.home-works   { background-image: url("../images/home/works.png"); }
+.home-youtube { background-image: url("../images/home/youtube.png"); }
+.home-news    { background-image: url("../images/home/news.png"); }
+
+
+
+/*===== 作品セクション =====*/
+
+
+
+/*-作品をもっと見るボタン-*/
+.home-more {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 20px;
+    background: var(--accent-light);
+    color: var(--accent-text);
     border: 2px solid var(--border-stronger);
 }
-/*-各ニュースの配置-*/
-.news-list li {
-    display: flex;
-    gap: 16px;
-    padding: 10px 14px;
-}
-/*-ニュースの区切り線-*/
-.news-list li+li {
-    border-top: 1px solid var(--border);
-}
-/*-日付は縮めない-*/
-.news-list time {
-    flex-shrink: 0;
-    color: var(--text-secondary);
-}
-/*-ニュースが空っぽだった時-*/
-.news-empty {
-    margin: 0;
-    color: var(--text-secondary);
-}
 
 
 
-/*====== YouTubeセクション =====*/
+/*===== YouTubeセクション =====*/
 
 
 
 /*-動画を埋め込む枠-*/
 .youtube-embed {
-    max-width: 720px;
     aspect-ratio: 16 / 9;
     border: 2px solid var(--border-stronger);
     background: var(--surface);
 }
-/*-動画サイズを枠組みに合わせる-*/
+/*-動画本体-*/
 .youtube-embed iframe {
     display: block;
     width: 100%;
@@ -92,13 +85,43 @@
 
 
 
+/*===== ニュースセクション =====*/
+
+
+
+.news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--surface);
+    border: 2px solid var(--border-stronger);
+}
+.news-list li {
+    display: flex;
+    gap: 16px;
+    padding: 10px 14px;
+}
+.news-list li+li {
+    border-top: 1px solid var(--border);
+}
+.news-list time {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+}
+.news-empty {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+
+
 /*===== スマホ解像度 =====*/
 
 
 
 @media (max-width: 600px) {
-    .home-hero h1 {
-        font-size: 1.6rem;
+    .home-inner {
+        padding: 20px;
     }
     .news-list li {
         flex-direction: column;

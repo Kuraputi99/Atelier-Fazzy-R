@@ -1,4 +1,4 @@
-/* ========== 一覧 ========== */
+/*-全体-*/
 .works-list {
     list-style: none;
     margin: 0;
@@ -90,4 +90,28 @@
 
 .work-back:hover {
     color: var(--accent-light);
+}
+
+/*-詳細ページの本文（Markdown）-*/
+.work-body h2 {
+    margin: 32px 0 12px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent-light);
+}
+
+.work-body table {
+    border-collapse: collapse; /* セルの線を1本にまとめる */
+    margin: 12px 0;
+    background: var(--surface);
+}
+
+.work-body th,
+.work-body td {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+.work-body th {
+    background: var(--surface-2);
 }

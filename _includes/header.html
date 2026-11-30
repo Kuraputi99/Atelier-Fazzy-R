@@ -1,10 +1,10 @@
 {% comment %}
 #
-# ヘッダ部分（共通）
+# ヘッダ
 #
 # lang        : 選択されている言語によって文章を変える
 # base        : 選択されている言語によってリンク先を変える
-# lang_swtich : 言語切り替えボタンの状態
+# lang_switch : 言語切り替えボタンの状態
 #
 {% endcomment %}
 
@@ -12,10 +12,10 @@
 
 {% if page.lang == "en" %}
     {% assign base = "/en" %}
-    {% assign lang_swtich = page.url | remove_first: "/en" %}
+    {% assign lang_switch = page.url | remove_first: "/en" %}
 {% else %}
     {% assign base = "" %}
-    {% assign lang_swtich = "/en" | append: page.url %}
+    {% assign lang_switch = "/en" | append: page.url %}
 {% endif %}
 
 <!-- ヘッダ本体 -->
@@ -24,9 +24,10 @@
         <a class="header-logo" href="{{ base | append: '/' | relative_url }}">{{ site.title }}</a>
         <nav class="header-nav">
             {% for item in site.data.navigation %}
-                <a href="{{ base | append: item.link | relative_url }}" {% if page.page_key == item.key %}aria-current="page"{% endif %}>{{ lang.nav[item.key] }}</a>
+                <a href="{{ base | append: item.link | relative_url }}" {% if page.page_key == item.key %}class="current"{% endif %}>{{ lang.nav[item.key] }}</a>
             {% endfor %}
         </nav>
-        <a class="lang-switch" href="{{ lang_swtich | relative_url }}">{{ lang.switch_label }}</a>
+        <button class="theme-switch" type="button" aria-label="{{ lang.theme_label }}"></button>
+        <a class="lang-switch" href="{{ lang_switch | relative_url }}">{{ lang.switch_label }}</a>
     </div>
 </header>

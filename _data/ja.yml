@@ -4,6 +4,9 @@
 # 
 # ーーーーーーーーーー
 
+# ダークモード切り替えボタン
+theme_label: "ライト／ダークを切り替え"
+
 # 言語切り替えボタン
 switch_label: "English"
 
@@ -41,7 +44,8 @@ work:
 
 # ホーム画面の情報
 home:
-  welcome: "じゆうきままに 愉しみをかくさん"
+  works_title: "さくひん"
+  works_more: "作品をもっと見る →"
   news_title: "おしらせ"
   news_empty: "お知らせはまだないよ..."
   youtube_title: "最新の動画"

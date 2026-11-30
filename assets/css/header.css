@@ -1,16 +1,21 @@
+/*===== ヘッダ =====*/
+
+
+
 /*-ヘッダ全体-*/
 .site-header {
-    background: var(--surface);
-    border-bottom: 4px solid var(--border-stronger);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bar-bg);
+    border-bottom: 1px solid var(--bar-border);
 }
 /*-ヘッダ全体の配置-*/
 .header-inner {
     display: flex;
     align-items: center;
     gap: 24px;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 16px 20px;
+    padding: 16px 40px;
 }
 /*-ヘッダのロゴ-*/
 .header-logo {
@@ -33,8 +38,27 @@
     color: var(--accent-light);
 }
 /*-選択時のページタブ-*/
-.header-nav a[aria-current="page"] {
+.header-nav a.current {
     border-bottom-color: var(--accent-light);
+}
+/*-ダークモード切り替えボタン-*/
+.theme-switch {
+    padding: 4px 10px;
+    border: 2px solid var(--border-stronger);
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.theme-switch:hover {
+    background: var(--accent-light);
+}
+/*-ライトのときは月、ダークのときは太陽を表示-*/
+.theme-switch::before {
+    content: "🌙";
+}
+[data-theme="dark"] .theme-switch::before {
+    content: "☀";
 }
 /*-言語切り替えボタン-*/
 .lang-switch {
@@ -54,14 +78,14 @@
 
 
 @media (max-width: 600px) {
-    .site-header-inner {
+    .header-inner {
         flex-wrap: wrap;
         gap: 12px;
     }
     .lang-switch {
         margin-left: auto;
     }
-    .site-nav {
+    .header-nav {
         order: 3;
         width: 100%;
         margin-left: 0;
