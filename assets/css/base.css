@@ -1,9 +1,3 @@
-/*ーーーーーーーーーー
-#
-# CSS全体の共通要素
-#
-ーーーーーーーーーー*/
-
 /*-共通カラー・デザイン一覧-*/
 :root {
     --bg: #f1efe8;
@@ -19,11 +13,9 @@
     --font-body: system-ui, sans-serif;
 }
 
-/* ========== 全体 ========== */
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     background: var(--bg);
