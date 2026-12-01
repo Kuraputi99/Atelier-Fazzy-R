@@ -25,7 +25,9 @@ layout: default
 {% assign news_list = site.data.news | sort: "date" | reverse %}
 
 <!-- ヒーローセクション -->
-<section class="home-hero"></section>
+<section class="home-hero">
+    <img src="{{ '/assets/images/home/hero.png' | relative_url }}">
+</section>
 
 <!-- 作品セクション -->
 <section class="home-section home-works">

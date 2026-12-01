@@ -58,3 +58,7 @@ a {
     color: inherit;
     text-decoration: none;
 }
+/*-テーマ切り替え時の画像切り替え-*/
+.theme-light { display: none; }
+[data-theme="dark"] .theme-dark { display: none; }
+[data-theme="dark"] .theme-light { display: inline; }

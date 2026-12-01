@@ -3,7 +3,7 @@
 
 
 /*-フッタ全体-*/
-.site-footer {
+.footer-root {
     padding: 32px 20px;
     text-align: center;
     color: var(--text-secondary);

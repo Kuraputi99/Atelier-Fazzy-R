@@ -19,15 +19,24 @@
 {% endif %}
 
 <!-- ヘッダ本体 -->
-<header class="site-header">
+<header class="header-root">
     <div class="header-inner">
         <a class="header-logo" href="{{ base | append: '/' | relative_url }}">{{ site.title }}</a>
         <nav class="header-nav">
             {% for item in site.data.navigation %}
-                <a href="{{ base | append: item.link | relative_url }}" {% if page.page_key == item.key %}class="current"{% endif %}>{{ lang.nav[item.key] }}</a>
+                <a href="{{ base | append: item.link | relative_url }}" {% if page.page_key == item.key %}class="current"{% endif %}>
+                    {{ lang.nav[item.key] }}
+                </a>
             {% endfor %}
         </nav>
-        <button class="theme-switch" type="button" aria-label="{{ lang.theme_label }}"></button>
-        <a class="lang-switch" href="{{ lang_switch | relative_url }}">{{ lang.switch_label }}</a>
+        <button class="theme-switch" type="button">
+            <img class="theme-dark" src="{{ '/assets/images/icons/theme_dark.png' | relative_url }}">
+            <img class="theme-light" src="{{ '/assets/images/icons/theme_light.png' | relative_url }}">
+        </button>
+        <a class="lang-switch" href="{{ lang_switch | relative_url }}">
+            <img class="theme-dark" src="{{ '/assets/images/icons/language_dark.png' | relative_url }}">
+            <img class="theme-light" src="{{ '/assets/images/icons/language_light.png' | relative_url }}">
+            {{ lang.switch_label }}
+        </a>
     </div>
 </header>

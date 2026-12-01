@@ -3,72 +3,68 @@
 
 
 /*-ヘッダ全体-*/
-.site-header {
+.header-root {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 999;
     background: var(--bar-bg);
-    border-bottom: 1px solid var(--bar-border);
+    backdrop-filter: blur(3px);
 }
-/*-ヘッダ全体の配置-*/
+/*-ヘッダ内の配置-*/
 .header-inner {
     display: flex;
     align-items: center;
     gap: 24px;
-    padding: 16px 40px;
+    padding: 15px 45px;
 }
 /*-ヘッダのロゴ-*/
 .header-logo {
     font-size: 24px;
     font-weight: bold;
 }
-/*-ページタブの配置-*/
+/*-ヘッダのナビゲーションの配置-*/
 .header-nav {
     display: flex;
     gap: 20px;
     margin-left: auto;
 }
-/*-個別ページタブ-*/
-.header-nav a {
-    padding: 4px 0;
-    border-bottom: 2px solid transparent;
-}
-/*-選択中のページタブ-*/
+/*-ホバー時のナビゲーションデザイン-*/
 .header-nav a:hover {
     color: var(--accent-light);
 }
-/*-選択時のページタブ-*/
+/*-選択中のナビゲーションデザイン-*/
 .header-nav a.current {
-    border-bottom-color: var(--accent-light);
+    padding: 2px 0;
+    border-bottom: 2px solid var(--accent-light);
 }
-/*-ダークモード切り替えボタン-*/
+/*-テーマ切り替えボタンのデザイン-*/
 .theme-switch {
-    padding: 4px 10px;
-    border: 2px solid var(--border-stronger);
-    background: var(--surface);
-    color: inherit;
-    font: inherit;
+    padding: 6px;
+    border: transparent;
+    background: transparent;
     cursor: pointer;
 }
-.theme-switch:hover {
-    background: var(--accent-light);
+/*-テーマ切り替えボタンの画像-*/
+.theme-switch img {
+    vertical-align: bottom;
+    width: 24px;
+    height: 24px;
 }
-/*-ライトのときは月、ダークのときは太陽を表示-*/
-.theme-switch::before {
-    content: "🌙";
-}
-[data-theme="dark"] .theme-switch::before {
-    content: "☀";
-}
-/*-言語切り替えボタン-*/
+/*-言語切り替えボタンのデザイン-*/
 .lang-switch {
-    padding: 4px 12px;
-    border: 2px solid var(--border-stronger);
-    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 110px;
+    height: 40px;
+    border: transparent;
+    background: transparent;
+    cursor: pointer;
 }
-/*-選択中の言語切り替えボタン-*/
-.lang-switch:hover {
-    background: var(--accent-light);
+/*-言語切り替えボタンの画像-*/
+.lang-switch img {
+    width: 24px;
+    height: 24px;
 }
 
 
