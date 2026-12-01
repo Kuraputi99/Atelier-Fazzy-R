@@ -37,11 +37,11 @@ work:
   platform: "Platform"
   date: "Released"
   download: "Download"
-  back: "Back to Works"
+  back: "Back to WORKS"
   
 # ホーム画面の情報
 home:
-  works_title: "Works"
+  works_title: "Work"
   works_more: "See all works →"
   news_title: "News"
   news_empty: "No news yet..."

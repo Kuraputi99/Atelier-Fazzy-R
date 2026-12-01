@@ -9,3 +9,9 @@ document.querySelector(".theme-switch").addEventListener("click", function () {
         localStorage.setItem("theme", "dark");
     }
 });
+
+// 400px以上スクロールしたら、上に戻るボタンを表示する
+var scrollButton = document.querySelector(".scroll-top");
+window.addEventListener("scroll", function () {
+    scrollButton.classList.toggle("is-show", window.scrollY > 530);
+});

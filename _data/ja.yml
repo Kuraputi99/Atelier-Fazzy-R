@@ -37,7 +37,7 @@ work:
   platform: "対応環境"
   date: "公開日"
   download: "ダウンロード"
-  back: "ワーク一覧へ戻る"
+  back: "WORKSへ戻る"
 
 # ホーム画面の情報
 home:

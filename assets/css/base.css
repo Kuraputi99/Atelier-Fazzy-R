@@ -1,4 +1,4 @@
-/*-共通カラー・デザイン一覧-*/
+/*-ページの最上位で共通デザインを定義-*/
 :root {
     --bg: #f1efe8;
     --surface: #ffffff;
@@ -17,6 +17,7 @@
 
     --content-width: 960px;
     --font-body: system-ui, sans-serif;
+    scroll-behavior: smooth;
 }
 /*-ダークモード-*/
 [data-theme="dark"] {
@@ -62,3 +63,33 @@ a {
 .theme-light { display: none; }
 [data-theme="dark"] .theme-dark { display: none; }
 [data-theme="dark"] .theme-light { display: inline; }
+
+/*-ページの一番上に戻るボタン-*/
+.scroll-top {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 100;
+    display: grid;
+    place-items: center;      /* 画像をボタンの真ん中に */
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border-stronger);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(80px);
+    transition: opacity .3s, transform .3s, visibility .3s;
+}
+/*-ボタンの画像-*/
+.scroll-top img {
+    width: 24px;
+    height: 24px;
+}
+/*-スクロールしたら表示（JavaScriptで is-show が付く）-*/
+.scroll-top.is-show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}

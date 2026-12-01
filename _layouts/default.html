@@ -27,6 +27,7 @@
         <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
         <link rel="stylesheet" href="{{ '/assets/css/footer.css' | relative_url }}">
         <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+        <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
         <link rel="stylesheet" href="{{ '/assets/css/works.css' | relative_url }}">
     </head>
     <body>
@@ -35,6 +36,10 @@
         <main>
             {{ content }}
         </main>
+        <a class="scroll-top" href="#top">
+            <img class="theme-dark" src="{{ '/assets/images/icons/arrow_dark.png' | relative_url }}">
+            <img class="theme-light" src="{{ '/assets/images/icons/arrow_light.png' | relative_url }}">
+        </a>
         {% include footer.html %}
         <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
     </body>
