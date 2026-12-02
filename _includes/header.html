@@ -29,14 +29,40 @@
                 </a>
             {% endfor %}
         </nav>
+        <div class="header-tools">
+            <button class="theme-switch" type="button">
+                <img class="theme-dark" src="{{ '/assets/images/icons/theme_dark.png' | relative_url }}">
+                <img class="theme-light" src="{{ '/assets/images/icons/theme_light.png' | relative_url }}">
+            </button>
+            <a class="lang-switch" href="{{ lang_switch | relative_url }}">
+                <img class="theme-dark" src="{{ '/assets/images/icons/language_dark.png' | relative_url }}">
+                <img class="theme-light" src="{{ '/assets/images/icons/language_light.png' | relative_url }}">
+                {{ lang.switch_label }}
+            </a>
+        </div>
+        <button class="menu-open" type="button">≡</button>
+    </div>
+</header>
+
+<!-- スマホ用メニュー（≡ を押すと開く） -->
+<div class="mobile-menu">
+    <button class="menu-close" type="button">✕</button>
+    <nav class="mobile-nav">
+        {% for item in site.data.navigation %}
+            <a href="{{ base | append: item.link | relative_url }}" {% if page.page_key == item.key %}class="current"{% endif %}>
+                {{ lang.nav[item.key] }}
+            </a>
+        {% endfor %}
+    </nav>
+    <div class="header-tools">
         <button class="theme-switch" type="button">
-            <img class="theme-dark" src="{{ '/assets/images/icons/theme_dark.png' | relative_url }}">
-            <img class="theme-light" src="{{ '/assets/images/icons/theme_light.png' | relative_url }}">
+            <img class="theme-dark" src="{{ '/assets/images/icons/theme_dark.png' | relative_url }}" alt="">
+            <img class="theme-light" src="{{ '/assets/images/icons/theme_light.png' | relative_url }}" alt="">
         </button>
         <a class="lang-switch" href="{{ lang_switch | relative_url }}">
-            <img class="theme-dark" src="{{ '/assets/images/icons/language_dark.png' | relative_url }}">
-            <img class="theme-light" src="{{ '/assets/images/icons/language_light.png' | relative_url }}">
+            <img class="theme-dark" src="{{ '/assets/images/icons/language_dark.png' | relative_url }}" alt="">
+            <img class="theme-light" src="{{ '/assets/images/icons/language_light.png' | relative_url }}" alt="">
             {{ lang.switch_label }}
         </a>
     </div>
-</header>
+</div>

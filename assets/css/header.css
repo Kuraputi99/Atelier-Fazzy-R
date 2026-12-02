@@ -67,6 +67,59 @@
     height: 24px;
 }
 
+/*-メニューを開くボタン（PCでは隠す）-*/
+.menu-open {
+    display: none;
+    margin-left: auto;
+    padding: 4px 10px;
+    font-size: 24px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+/*-テーマ・言語ボタンを横に並べる-*/
+.header-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+/*-スマホ用メニュー（画面いっぱい・ふだんは隠す）-*/
+.mobile-menu {
+    position: fixed;
+    inset: 0;              /* 上下左右の端まで広げる */
+    z-index: 1000;         /* ヘッダより手前 */
+    display: none;
+    flex-direction: column;
+    padding: 24px;
+    background: var(--bg);
+}
+/*-メニューを閉じるボタン（右上）-*/
+.menu-close {
+    align-self: flex-end;
+    padding: 4px 10px;
+    font-size: 24px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+/*-メニューのナビゲーション（縦並び・画面の真ん中）-*/
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin: auto 0;        /* 上下の余りを均等にして、真ん中に置く */
+    font-size: 24px;
+}
+.mobile-nav a.current {
+    border-bottom: 2px solid var(--accent-light);
+}
+/*-メニュー下部のテーマ・言語ボタン（横並び・中央寄せ）-*/
+.mobile-menu .header-tools {
+    justify-content: center;
+}
 
 
 /*===== スマホ解像度 =====*/
@@ -74,17 +127,20 @@
 
 
 @media (max-width: 600px) {
-    .header-inner {
-        flex-wrap: wrap;
-        gap: 12px;
+/* ヘッダのナビとテーマ・言語ボタンを隠して、≡ を出す */
+    .header-nav,
+    .header-inner .header-tools {
+        display: none;
     }
-    .lang-switch {
-        margin-left: auto;
+    .menu-open {
+        display: block;
     }
-    .header-nav {
-        order: 3;
-        width: 100%;
-        margin-left: 0;
-        justify-content: space-around;
+    /* ≡ を押したら（html に menu-is-open が付いたら）メニューを出す */
+    .menu-is-open .mobile-menu {
+        display: flex;
     }
-}
+    /* メニューを開いている間は、後ろのページをスクロールさせない */
+    .menu-is-open body {
+        overflow: hidden;
+    }
+ }
