@@ -13,10 +13,11 @@
 
     --bar-bg: rgba(255, 255, 255, 0.85);
     --bar-border: rgba(0, 0, 0, 0.1);
-    --panel-bg: rgba(255, 255, 255, 0.85);
 
-    --content-width: 960px;
-    --font-body: system-ui, sans-serif;
+    --works-bg: #fdf6e3;              /* 作品：明るいバニラ */
+    --youtube-bg: #faefd9;            /* 最新動画：少し濃いバニラ */
+    --news-bg: #f6f1e4;               /* お知らせ：少し灰色寄りのバニラ */
+
     scroll-behavior: smooth;
 }
 /*-ダークモード-*/
@@ -34,7 +35,10 @@
 
     --bar-bg: rgba(28, 28, 26, 0.85);
     --bar-border: rgba(255, 255, 255, 0.12);
-    --panel-bg: rgba(28, 28, 26, 0.85);
+
+    --works-bg: #26241f;
+    --youtube-bg: #2b2822;
+    --news-bg: #23221e;
 
     color-scheme: dark;
 }
@@ -51,7 +55,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-body);
+    font-family: "Yu Gothic UI", "Yu Gothic", sans-serif;
     line-height: 1.6;
 }
 /*-aタグ全般-*/

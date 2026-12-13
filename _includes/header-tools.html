@@ -1,0 +1,17 @@
+{% comment %}
+#
+# ヘッダ部のツール一覧
+#
+{% endcomment %}
+
+<div class="header-tools">
+    <button class="theme-switch" type="button">
+        <img class="theme-dark" src="{{ '/assets/images/icons/theme_dark.png' | relative_url }}" alt="">
+        <img class="theme-light" src="{{ '/assets/images/icons/theme_light.png' | relative_url }}" alt="">
+    </button>
+    <a class="lang-switch" href="{{ lang_switch | relative_url }}">
+        <img class="theme-dark" src="{{ '/assets/images/icons/language_dark.png' | relative_url }}" alt="">
+        <img class="theme-light" src="{{ '/assets/images/icons/language_light.png' | relative_url }}" alt="">
+        {{ lang.switch_label }}
+    </a>
+</div>

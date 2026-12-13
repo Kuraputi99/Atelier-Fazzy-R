@@ -2,13 +2,6 @@
 
 
 
-/*-1画面分の高さ・背景画像は画面いっぱいに-*/
-.home-section {
-    min-height: 100vh;
-    background-color: var(--border);   /* 画像が読み込めないときの色 */
-    background-size: cover;            /* 画像を、すき間なく端まで広げる */
-    background-position: center;
-}
 .home-hero img {
     display: block;
     width: 100%;
@@ -16,25 +9,18 @@
 }
 /*-見出しと中身を、画面の縦の真ん中に寄せる-*/
 .home-section {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 64px 24px;
+    padding: 48px 24px;
 }
 /*-中身の箱（画像の上でも読めるように、半透明の白を敷く）-*/
 .home-inner {
-    width: 100%;
     max-width: 960px;
-    padding: 32px;
-    background: var(--panel-bg);
-    border: 2px solid var(--border-stronger);
+    margin: 0 auto;
 }
 /*-セクションの見出し-*/
-.home-section h2 {
-    margin: 0 0 20px;
-    padding-left: 10px;
-    font-size: 28px;
-    border-left: 8px solid var(--accent-light);
+.home-inner > h2 {
+    margin: 0 0 36px;
+    font-size: 40px;
+    text-align: center;
 }
 
 
@@ -43,9 +29,9 @@
 
 
 
-.home-works   { background-image: url("../images/home/works.png"); }
-.home-youtube { background-image: url("../images/home/youtube.png"); }
-.home-news    { background-image: url("../images/home/news.png"); }
+.home-works   { background: var(--works-bg); }
+.home-youtube { background: var(--youtube-bg); }
+.home-news    { background: var(--news-bg); }
 
 
 
@@ -53,14 +39,46 @@
 
 
 
+/*-作品セクションだけ、中身の横幅を広げる-*/
+.home-works .home-inner {
+    max-width: 1152px;
+}
+/*-カードを大きく、カードの数だけ列を作る-*/
+.home-works .works-list {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+}
+/*-白い背景と黒い縁をなくす-*/
+.home-works .work-card a {
+    padding: 0 0 16px;
+    background: none;
+    border-width: 0 0 1px;
+    border-color: var(--border);
+}
+/*-タグは出さない-*/
+.home-works .work-tags {
+    display: none;
+}
+/*-タイトル-*/
+.home-works .work-card h2 {
+    margin: 14px 0 6px;
+    font-size: 1.3rem;
+}
+/*-説明-*/
+.home-works .work-card p {
+    margin: 0;
+    color: var(--text-secondary);
+}
 /*-作品をもっと見るボタン-*/
 .home-more {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 8px 20px;
-    background: var(--accent-light);
-    color: var(--accent-text);
-    border: 2px solid var(--border-stronger);
+    display: block;
+    width: fit-content;
+    margin: 32px auto 0;
+    padding: 2px 0;
+}
+/*-ホバー時は文字を緑に（ヘッダのナビゲーションと同じ）-*/
+.home-more:hover {
+    color: var(--accent-light);
 }
 
 
@@ -91,18 +109,15 @@
 
 .news-list {
     list-style: none;
-    margin: 0;
+    max-width: 720px;
+    margin: 0 auto;
     padding: 0;
-    background: var(--surface);
-    border: 2px solid var(--border-stronger);
 }
 .news-list li {
     display: flex;
-    gap: 16px;
-    padding: 10px 14px;
-}
-.news-list li+li {
-    border-top: 1px solid var(--border);
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
 }
 .news-list time {
     flex-shrink: 0;
@@ -120,9 +135,6 @@
 
 
 @media (max-width: 600px) {
-    .home-inner {
-        padding: 20px;
-    }
     .news-list li {
         flex-direction: column;
         gap: 2px;

@@ -17,11 +17,7 @@
 
 <li class="work-card" data-tags="{{ include.card.tags | join: ' ' }}">
     <a href="{{ base | append: '/works/' | append: include.card.id | append: '.html' | relative_url }}">
-        {% if include.card.thumbnail %}
-            <img src="{{ include.card.thumbnail | relative_url }}" alt="">
-        {% else %}
-            <img src="{{ 'assets/images/no_thumbnail.png' | relative_url }}" alt="">
-        {% endif %}
+        <img src="{{ include.card.thumbnail | relative_url }}">
         <h2>{{ include.card.title[page.lang] }}</h2>
         <ul class="work-tags">
         {% for tag in include.card.tags %}

@@ -12,6 +12,8 @@
 }
 /*-ヘッダ内の配置-*/
 .header-inner {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 24px;
@@ -66,9 +68,14 @@
     width: 24px;
     height: 24px;
 }
-
-/*-メニューを開くボタン（PCでは隠す）-*/
-.menu-open {
+/*-ヘッダツール-*/
+.header-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+/*-メニュー展開ボタン-*/
+.menu-toggle {
     display: none;
     margin-left: auto;
     padding: 4px 10px;
@@ -78,45 +85,33 @@
     color: inherit;
     cursor: pointer;
 }
-/*-テーマ・言語ボタンを横に並べる-*/
-.header-tools {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-/*-スマホ用メニュー（画面いっぱい・ふだんは隠す）-*/
+/*-スマホメニュー-*/
 .mobile-menu {
-    position: fixed;
-    inset: 0;              /* 上下左右の端まで広げる */
-    z-index: 1000;         /* ヘッダより手前 */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    overflow-y: auto;
     display: none;
     flex-direction: column;
-    padding: 24px;
+    padding: 90px 24px 24px;
     background: var(--bg);
 }
-/*-メニューを閉じるボタン（右上）-*/
-.menu-close {
-    align-self: flex-end;
-    padding: 4px 10px;
-    font-size: 24px;
-    border: none;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-}
-/*-メニューのナビゲーション（縦並び・画面の真ん中）-*/
+/*-メニューのナビゲーション-*/
 .mobile-nav {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 24px;
-    margin: auto 0;        /* 上下の余りを均等にして、真ん中に置く */
+    margin: auto 0;
     font-size: 24px;
 }
+/*-メニューの現在選択中のナビゲーション-*/
 .mobile-nav a.current {
     border-bottom: 2px solid var(--accent-light);
 }
-/*-メニュー下部のテーマ・言語ボタン（横並び・中央寄せ）-*/
+/*-メニューのヘッダツールの配置-*/
 .mobile-menu .header-tools {
     justify-content: center;
 }
@@ -127,20 +122,23 @@
 
 
 @media (max-width: 600px) {
-/* ヘッダのナビとテーマ・言語ボタンを隠して、≡ を出す */
     .header-nav,
     .header-inner .header-tools {
         display: none;
     }
-    .menu-open {
+    .menu-toggle {
         display: block;
     }
-    /* ≡ を押したら（html に menu-is-open が付いたら）メニューを出す */
-    .menu-is-open .mobile-menu {
+    .mobile-menu {
         display: flex;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-16px);
+        transition: opacity .3s, transform .3s, visibility .3s;
     }
-    /* メニューを開いている間は、後ろのページをスクロールさせない */
-    .menu-is-open body {
-        overflow: hidden;
+    .menu-is-open .mobile-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
     }
- }
+}

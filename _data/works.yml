@@ -32,7 +32,7 @@
 
 - id: mcbe-scarlet-barrage
   tags: [ mc-bedrock, addon, flashiness ]
-  thumbnail: /assets/images/no_picture.png
+  thumbnail: /assets/images/no_thumbnail.png
   date: 2026-11-25
   version: "v2.1.0-a"
   download: "WIP"
@@ -48,7 +48,7 @@
 
 - id: tool-aflib-dx12
   tags: [ tool ]
-  thumbnail: /assets/images/no_picture.png
+  thumbnail: /assets/images/no_thumbnail.png
   date: 2026-11-25
   version: "v1.0.0-a"
   download: "WIP"

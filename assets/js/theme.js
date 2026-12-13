@@ -13,10 +13,19 @@ document.querySelectorAll(".theme-switch").forEach(function (button) {
     });
 });
 
-// スマホ用メニューを開く・閉じる
-document.querySelector(".menu-open").addEventListener("click", function () {
-    root.classList.add("menu-is-open");
+// スマホ用メニューの開閉（押すたびに切り替え）
+var menuButton = document.querySelector(".menu-toggle");
+menuButton.addEventListener("click", function () {
+    if (root.classList.contains("menu-is-open")) {
+        root.classList.remove("menu-is-open");
+        menuButton.textContent = "≡";
+    } else {
+        root.classList.add("menu-is-open");
+        menuButton.textContent = "✕";
+    }
 });
-document.querySelector(".menu-close").addEventListener("click", function () {
-    root.classList.remove("menu-is-open");
+
+var scrollButton = document.querySelector(".scroll-top");
+window.addEventListener("scroll", function () {
+    scrollButton.classList.toggle("is-show", window.scrollY > 400);
 });

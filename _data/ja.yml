@@ -41,7 +41,7 @@ work:
 
 # ホーム画面の情報
 home:
-  works_title: "さくひん"
+  works_title: "つくったモノ 一覧"
   works_more: "作品をもっと見る →"
   news_title: "おしらせ"
   news_empty: "お知らせはまだないよ..."
