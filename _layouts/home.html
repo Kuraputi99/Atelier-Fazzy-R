@@ -30,8 +30,8 @@ layout: default
 </section>
 
 <!-- 作品セクション -->
-<section class="home-section home-works">
-    <div class="home-inner">
+<section class="section home-works">
+    <div class="section-inner">
         <h2>{{ lang.home.works_title }}</h2>
         <ul class="works-list">
         {% for card in work_list limit: 3 %}
@@ -44,8 +44,8 @@ layout: default
 
 <!-- YouTubeの最新動画 -->
 {% assign uploads_id = site.youtube_channel_id | replace_first: "UC", "UU" %}
-<section class="home-section home-youtube">
-    <div class="home-inner">
+<section class="section home-youtube">
+    <div class="section-inner">
         <h2>{{ lang.home.youtube_title }}</h2>
         <div class="youtube-embed">
             <iframe src="https://www.youtube.com/embed/videoseries?list={{ uploads_id }}" allowfullscreen></iframe>
@@ -54,8 +54,8 @@ layout: default
 </section>
 
 <!-- ニュースセクション -->
-<section class="home-section home-news">
-    <div class="home-inner">
+<section class="section home-news">
+    <div class="section-inner">
         <h2>{{ lang.home.news_title }}</h2>
         {% if news_list.size > 0 %}
             <ul class="news-list">

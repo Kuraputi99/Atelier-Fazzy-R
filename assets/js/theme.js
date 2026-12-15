@@ -29,3 +29,29 @@ var scrollButton = document.querySelector(".scroll-top");
 window.addEventListener("scroll", function () {
     scrollButton.classList.toggle("is-show", window.scrollY > 400);
 });
+
+// 作品のタグ絞り込み（Worksページ）
+var tagButtons = document.querySelectorAll(".tag-button");
+var workCards = document.querySelectorAll(".work-card");
+
+tagButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        var tag = button.dataset.tag;
+
+        // 押したボタンだけを選択中にする
+        tagButtons.forEach(function (other) {
+            other.classList.remove("is-active");
+        });
+        button.classList.add("is-active");
+
+        // タグが合うカードだけを表示する
+        workCards.forEach(function (card) {
+            var cardTags = card.dataset.tags.split(" ");
+            if (tag === "all" || cardTags.includes(tag)) {
+                card.classList.remove("is-hidden");
+            } else {
+                card.classList.add("is-hidden");
+            }
+        });
+    });
+});

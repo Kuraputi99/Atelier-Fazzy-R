@@ -24,6 +24,13 @@ layout: default
 
 <section class="works">
     <h1>{{ lang.title.works }}</h1>
+    <!-- タグの絞り込みボタン -->
+<div class="tag-filter">
+    <button class="tag-button is-active" type="button" data-tag="all">{{ lang.works.all }}</button>
+    {% for tag in lang.tags %}
+        <button class="tag-button" type="button" data-tag="{{ tag[0] }}">{{ tag[1] }}</button>
+    {% endfor %}
+</div>
     <ul class="works-list">
         {% for card in work_list %}
             {% include work-card.html card=card %}

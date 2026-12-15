@@ -14,9 +14,9 @@
     --bar-bg: rgba(255, 255, 255, 0.85);
     --bar-border: rgba(0, 0, 0, 0.1);
 
-    --works-bg: #fdf6e3;              /* 作品：明るいバニラ */
-    --youtube-bg: #faefd9;            /* 最新動画：少し濃いバニラ */
-    --news-bg: #f6f1e4;               /* お知らせ：少し灰色寄りのバニラ */
+    --section-bg-1: #fdf6e3;
+    --section-bg-2: #faefd9;
+    --section-bg-3: #f6f1e4;
 
     scroll-behavior: smooth;
 }
@@ -36,9 +36,9 @@
     --bar-bg: rgba(28, 28, 26, 0.85);
     --bar-border: rgba(255, 255, 255, 0.12);
 
-    --works-bg: #26241f;
-    --youtube-bg: #2b2822;
-    --news-bg: #23221e;
+    --section-bg-1: #26241f;
+    --section-bg-2: #2b2822;
+    --section-bg-3: #23221e;
 
     color-scheme: dark;
 }
@@ -96,4 +96,19 @@ a {
     opacity: 1;
     visibility: visible;
     transform: none;
+}
+
+/*-各ページのセクション（Home・Aboutで共通）-*/
+.section {
+    padding: 48px 24px;
+}
+.section-inner {
+    max-width: 960px;
+    margin: 0 auto;              /* 左右を auto にして真ん中へ */
+}
+/*-セクションの見出し-*/
+.section-inner > h2 {
+    margin: 0 0 36px;
+    font-size: 40px;
+    text-align: center;
 }

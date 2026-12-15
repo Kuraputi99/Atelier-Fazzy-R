@@ -39,6 +39,9 @@ work:
   download: "ダウンロード"
   back: "WORKSへ戻る"
 
+works:
+  all: "すべて"
+
 # ホーム画面の情報
 home:
   works_title: "つくったモノ 一覧"
@@ -46,3 +49,9 @@ home:
   news_title: "おしらせ"
   news_empty: "お知らせはまだないよ..."
   youtube_title: "最新の動画"
+
+about:
+  intro_title: "Atelier Fazzyとは"
+  intro_text: "（チームの紹介文を書く）"
+  members_title: "メンバー"
+  links_title: "リンク"

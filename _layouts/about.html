@@ -1,0 +1,47 @@
+---
+layout: default
+---
+
+{% comment %}
+#
+# ABOUTページ
+#
+# lang : 選択されている言語によって文章を変える
+#
+{% endcomment %}
+
+{% assign lang = site.data[page.lang] %}
+
+<!-- チーム紹介 -->
+<section class="section about-intro">
+    <div class="section-inner">
+        <h2>{{ lang.about.intro_title }}</h2>
+        <p class="about-text">{{ lang.about.intro_text }}</p>
+    </div>
+</section>
+
+<!-- メンバー -->
+<section class="section about-members">
+    <div class="section-inner">
+        <h2>{{ lang.about.members_title }}</h2>
+        <ul class="member-list">
+        {% for m in site.data.members %}
+            <li class="member-card">
+                <img class="member-icon" src="{{ m.icon | relative_url }}" alt="">
+                <h3>{{ m.name[page.lang] }}</h3>
+                <p class="member-role">{{ m.role[page.lang] }}</p>
+                <p class="member-comment">{{ m.comment[page.lang] }}</p>
+                {% include link-icons.html links=m.links %}
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<!-- チームのリンク -->
+<section class="section about-links">
+    <div class="section-inner">
+        <h2>{{ lang.about.links_title }}</h2>
+        {% include link-icons.html links=site.data.links %}
+    </div>
+</section>

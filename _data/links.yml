@@ -1,0 +1,13 @@
+# ーーーーーーーーーー
+#
+# チームのリンク
+#
+# type : アイコン画像の名前
+# url  : リンク先
+#
+# ーーーーーーーーーー
+
+- type: youtube
+  url: "https://www.youtube.com/channel/UC-mWhesUUEVexzr5KWeJJbA"
+- type: x
+  url: "#"

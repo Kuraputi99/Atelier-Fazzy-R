@@ -1,0 +1,44 @@
+# ーーーーーーーーーー
+#
+# メンバーの情報
+#
+# id      : メンバーID
+# icon    : アイコン画像
+# name    : 名前
+# role    : 担当
+# comment : ひとこと
+# links   : リンク（type はアイコン画像の名前、url はリンク先）
+#
+# ーーーーーーーーーー
+
+- id: puti
+  icon: /assets/images/members/puti.png
+  name:
+    ja: "Puti"
+    en: "Puti"
+  role:
+    ja: "プログラム"
+    en: "Programming"
+  comment:
+    ja: "（ひとことを書く）"
+    en: "(comment)"
+  links:
+    - type: github
+      url: "https://github.com/Kuraputi99"
+    - type: x
+      url: "#"
+
+- id: towaly
+  icon: /assets/images/members/towaly.png
+  name:
+    ja: "Towaly"
+    en: "Towaly"
+  role:
+    ja: "（担当を書く）"
+    en: "(role)"
+  comment:
+    ja: "（ひとことを書く）"
+    en: "(comment)"
+  links:
+    - type: x
+      url: "#"

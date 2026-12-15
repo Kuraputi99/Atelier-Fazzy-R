@@ -19,11 +19,11 @@
     <a href="{{ base | append: '/works/' | append: include.card.id | append: '.html' | relative_url }}">
         <img src="{{ include.card.thumbnail | relative_url }}">
         <h2>{{ include.card.title[page.lang] }}</h2>
+        <p>{{ include.card.summary[page.lang] }}</p>
         <ul class="work-tags">
         {% for tag in include.card.tags %}
             <li>{{ lang.tags[tag] }}</li>
         {% endfor %}
         </ul>
-        <p>{{ include.card.summary[page.lang] }}</p>
     </a>
 </li>

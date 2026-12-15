@@ -1,0 +1,69 @@
+/*===== 各セクションの背景色 =====*/
+
+.about-intro   { background: var(--section-bg-1); }
+.about-members { background: var(--section-bg-2); }
+.about-links   { background: var(--section-bg-3); }
+
+/*===== チーム紹介 =====*/
+
+.about-text {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/*===== メンバー =====*/
+
+/*-カードを並べる（枠なし）-*/
+.member-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+}
+.member-card {
+    text-align: center;
+}
+/*-アイコンを丸く切り抜く-*/
+.member-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+/*-名前-*/
+.member-card h3 {
+    margin: 12px 0 2px;
+    font-size: 1.3rem;
+}
+/*-担当-*/
+.member-role {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--accent-light);
+}
+/*-ひとこと-*/
+.member-comment {
+    margin: 8px 0 12px;
+    color: var(--text-secondary);
+}
+
+/*===== リンクのアイコン（メンバー・チーム共通） =====*/
+
+.link-icons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.link-icons img {
+    width: 32px;
+    height: 32px;
+}
+.link-icons a:hover {
+    opacity: 0.7;
+}
