@@ -12,8 +12,15 @@ layout: default
 {% assign wk = site.data.works | where: "id", page.slug | first %}
 {% if page.lang == "en" %}{% assign base = "/en" %}{% else %}{% assign base = "" %}{% endif %}
 
-<article class="work-detail">
+<section class="section work-detail-section">
+<div class="section-inner">
+
+    <a class="work-back" href="{{ base | append: '/works.html' | relative_url }}">← {{ lang.work.back }}</a>
+
+    <article class="work-detail">
     <img class="work-detail-thumb" src="{{ wk.thumbnail | relative_url }}" alt="">
+
+    <div class="work-detail-inner">
     <h1>{{ wk.title[page.lang] }}</h1>
     <dl class="work-meta">
         <dt>{{ lang.work.tags }}</dt>
@@ -36,9 +43,13 @@ layout: default
         {{ content }}
     </div>
 
-    {% if wk.download != "" %}
-    <a class="work-download" href="{{ wk.download }}">{{ lang.work.download }}</a>
-    {% endif %}
-
-    <p><a class="work-back" href="{{ base | append: '/works.html' | relative_url }}">← {{ lang.work.back }}</a></p>
-</article>
+    {% if wk.download == "WIP" %}
++    <span class="work-download is-wip">{{ lang.work.wip }}</span>
++    {% else %}
++    <a class="work-download" href="{{ wk.download }}">{{ lang.work.download }}</a>
++    {% endif %}
++    </div>
++    </article>
++
++</div>
++</section>

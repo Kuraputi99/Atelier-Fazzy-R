@@ -41,6 +41,7 @@ work:
 
 works:
   all: "すべて"
+  wip: "準備中"
 
 # ホーム画面の情報
 home:
