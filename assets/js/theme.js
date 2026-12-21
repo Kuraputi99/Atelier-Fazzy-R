@@ -55,3 +55,16 @@ tagButtons.forEach(function (button) {
         });
     });
 });
+
+// 文字のウェーブ（.text-wave の文字を1文字ずつ span で囲む）
+document.querySelectorAll(".text-wave").forEach(function (wave) {
+    var chars = Array.from(wave.textContent);   // 文字を1文字ずつの配列にする
+    wave.textContent = "";
+
+    for (var i = 0; i < chars.length; i++) {
+        var span = document.createElement("span");
+        span.textContent = chars[i];
+        span.style.animationDelay = (i * 0.08) + "s";   // 1文字ごとに0.08秒ずらす
+        wave.appendChild(span);
+    }
+});

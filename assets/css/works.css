@@ -170,6 +170,42 @@
     background-clip: text;
     color: transparent;
 }
+/*-流れるグラデーション文字（本文の中で使う）-*/
+.text-gradient-flow {
+    background: linear-gradient(90deg, var(--from), var(--to), var(--from));
+    background-size: 200% 100%;    /* 背景を文字の幅の2倍にする */
+    -webkit-background-clip: text;
+    background-clip: text;          /* 文字の形で切り抜く */
+    color: transparent;
+    animation: gradient-flow 3s linear infinite;
+}
+/*-文字のウェーブ（本文の中で使う）-*/
+.text-wave span {
+    display: inline-block;         /* 1文字ずつ上下に動かせるようにする */
+    white-space: pre;              /* スペースが消えないようにする */
+    animation: wave 1.2s ease-in-out infinite;
+}
+/*-ウェーブ＋色の波（.text-wave と一緒に使う）-*/
+.text-color-wave span {
+    animation:
+        wave 1.2s ease-in-out infinite,          /* 上下の動き */
+        color-wave 1.2s ease-in-out infinite;    /* 色の変化 */
+}
+/*-色1 → 色2 → 色1 と変わる-*/
+@keyframes color-wave {
+    0%, 100% { color: var(--from); }
+    50%      { color: var(--to); }
+}
+/*-上下に動く動き（真ん中で6px上がって、元に戻る）-*/
+@keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+/*-背景を左から右へ、1周分ずらす-*/
+@keyframes gradient-flow {
+    from { background-position: 200% 0; }
+    to   { background-position: 0 0; }
+}
 
 @media (max-width: 600px) {
     .work-detail-inner {
