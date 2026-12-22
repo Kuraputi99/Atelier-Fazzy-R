@@ -97,7 +97,6 @@
     flex-direction: column;
     padding: 90px 24px 80px;
     background: var(--bg);
-    box-shadow: 0 120px 0 var(--bg);
 }
 /*-メニューのナビゲーション-*/
 .mobile-nav {
